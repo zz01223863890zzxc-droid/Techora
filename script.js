@@ -1,48 +1,68 @@
-
+const categoryButtons = document.querySelectorAll(".category");
 const products = document.querySelectorAll(".product-card");
-const categoryInputs = document.querySelectorAll('input[name="category"]');
+
 const priceRange = document.getElementById("priceRange");
 const priceValue = document.getElementById("priceValue");
 const productsCount = document.getElementById("productsCount");
-const noProducts = document.getElementById("noProducts");
+
+let selectedCategory = "all";
 
 function filterProducts() {
-    const selectedCategory = document.querySelector(
-        'input[name="category"]:checked'
-    ).value;
 
+    let visibleProducts = 0;
     const maxPrice = Number(priceRange.value);
 
-    let visibleCount = 0;
-
     products.forEach(product => {
-        const category = product.dataset.category;
-        const price = Number(product.dataset.price);
+
+        const productCategory = product.dataset.category;
+        const productPrice = Number(product.dataset.price);
 
         const categoryMatch =
-            selectedCategory === "all" || category === selectedCategory;
+            selectedCategory === "all" ||
+            selectedCategory === productCategory;
 
-        const priceMatch = price <= maxPrice;
+        const priceMatch = productPrice <= maxPrice;
 
         if (categoryMatch && priceMatch) {
-            product.style.display = "block";
-            visibleCount++;
+            product.hidden = false;
+            visibleProducts++;
         } else {
-            product.style.display = "none";
+            product.hidden = true;
         }
+
     });
 
-    productsCount.textContent = visibleCount;
-    noProducts.style.display = visibleCount === 0 ? "block" : "none";
+    productsCount.textContent =
+        `Showing ${visibleProducts} products`;
 }
 
-categoryInputs.forEach(input => {
-    input.addEventListener("change", filterProducts);
+// Category Filter
+categoryButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        categoryButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        selectedCategory = button.dataset.category;
+
+        filterProducts();
+
+    });
+
 });
 
+// Price Filter
 priceRange.addEventListener("input", () => {
-    priceValue.textContent = "$" + priceRange.value;
+
+    priceValue.textContent = `$${priceRange.value}`;
+
     filterProducts();
+
 });
 
+// Initial Filter
 filterProducts();
