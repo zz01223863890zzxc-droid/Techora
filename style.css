@@ -38,6 +38,10 @@ body {
     overflow: hidden;
 }
 
+.hero-image {
+    background-image: url("./images/watch.png");
+}
+
 
 /* =========================
    Left Content
